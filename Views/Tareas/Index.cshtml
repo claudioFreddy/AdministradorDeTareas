@@ -1,0 +1,36 @@
+﻿@model List<AdministradorDeTareasGPT3.Models.Tarea>
+
+<h2>Administrador de Tareas</h2>
+
+<form asp-action="Crear" method="post">
+    <input type="text" name="titulo" placeholder="Nueva tarea" class="form-control" />
+    <button type="submit" class="btn btn-primary mt-2">Agregar</button>
+</form>
+
+<table class="table mt-3">
+    <thead>
+        <tr>
+            <th>Título</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var tarea in Model)
+        {
+            <tr>
+                <td>@tarea.Titulo</td>
+                <td>@(tarea.EstaCompleta ? "Completada" : "Pendiente")</td>
+                <td>
+                    <form asp-action="AlternarEstado" method="post">
+                        <input type="hidden" name="id" value="@tarea.Id" />
+                        <button class="btn btn-sm @(tarea.EstaCompleta ? "btn-warning" : "btn-success")">
+                            @(tarea.EstaCompleta ? "Marcar como pendiente" : "Marcar como completada")
+                        </button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
